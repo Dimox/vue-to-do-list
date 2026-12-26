@@ -1,52 +1,62 @@
-import globals from 'globals'
+import { defineConfig } from 'eslint/config'
 import eslint from '@eslint/js'
+import eslintConfigPrettier from 'eslint-config-prettier'
+import simpleImportSort from 'eslint-plugin-simple-import-sort'
+import eslintPluginVue from 'eslint-plugin-vue'
+import globals from 'globals'
 import tsEslint from 'typescript-eslint'
 import vueEslintParser from 'vue-eslint-parser'
-import eslintPluginImport from 'eslint-plugin-import'
-import eslintPluginVue from 'eslint-plugin-vue'
-import eslintConfigPrettier from 'eslint-config-prettier'
 
-export default tsEslint.config(
+export default defineConfig(
   ...eslintPluginVue.configs['flat/recommended'],
   eslint.configs.recommended,
+  tsEslint.configs.recommended,
   eslintConfigPrettier,
   {
-    files: ['src/**/*.{ts,js,vue}'],
-    extends: [...tsEslint.configs.strictTypeChecked, ...tsEslint.configs.stylisticTypeChecked],
     plugins: {
       '@typescript-eslint': tsEslint.plugin,
-      import: eslintPluginImport,
+      'simple-import-sort': simpleImportSort,
       vue: eslintPluginVue,
     },
     languageOptions: {
-      parser: vueEslintParser,
-      parserOptions: {
-        project: ['tsconfig.json'],
-        tsconfigRootDir: import.meta.dirname,
-        parser: tsEslint.parser,
-        sourceType: 'module',
-        ecmaVersion: 'latest',
-        globals: {
-          ...globals.browser,
-          ...globals.es2021,
-          ...globals.node,
-        },
-        extraFileExtensions: ['.vue'],
+      ecmaVersion: 'latest',
+      globals: {
+        ...globals.browser,
       },
+      parser: tsEslint.parser,
+      parserOptions: {
+        tsconfigRootDir: import.meta.dirname,
+      },
+      sourceType: 'module',
     },
     rules: {
-      'import/order': [
+      '@typescript-eslint/no-unused-vars': 'warn',
+      'vue/multi-word-component-names': 'off',
+      'simple-import-sort/imports': [
         'error',
         {
-          'newlines-between': 'never',
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
+          // https://github.com/lydell/eslint-plugin-simple-import-sort#custom-grouping
+          groups: [
+            ['^node:'], // Node.js builtins prefixed with `node:`
+            ['^vue$', '^@?\\w'], // Packages
+            ['^(@/components)(/.*|$)'],
+            ['^(@/|../(.*))(api|composables|modules|stores|utils)(/.*|$)'],
+            ['^@/(types)(/.*|$)'],
+            ['^\\.'], // Anything that starts with a dot
+            ['^\\u0000'], // Side effect imports
+            ['^'], // Anything not matched in another group
+          ],
         },
       ],
-      'vue/multi-word-component-names': 'off',
-      'vue/no-v-html': 'off',
     },
-  }
+  },
+  {
+    files: ['**/*.{ts,vue}'],
+    languageOptions: {
+      parser: vueEslintParser,
+      parserOptions: {
+        parser: tsEslint.parser,
+      },
+    },
+  },
 )
