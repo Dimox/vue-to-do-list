@@ -1,11 +1,32 @@
 <template>
-  <li class="to-do-item" :class="{ 'to-do-item--checked': isChecked }">
-    <div v-if="!isChecked && !isPinned" class="to-do-item__handle">
-      <Icon name="drag" width="20" height="20" />
+  <li
+    class="to-do-item"
+    :class="{ 'to-do-item--checked': isChecked }"
+  >
+    <div
+      v-if="!isChecked && !isPinned"
+      class="to-do-item__handle"
+    >
+      <Icon
+        name="drag"
+        width="20"
+        height="20"
+      />
     </div>
-    <Icon v-if="isPinned && !isChecked" class="to-do-item__pinned" name="pin" />
-    <Checkbox v-model="isChecked" class="to-do-item__checkbox" @change="toggleChecked" />
-    <div class="to-do-item__text" v-html="sanitizedHtml(text)" />
+    <Icon
+      v-if="isPinned && !isChecked"
+      class="to-do-item__pinned"
+      name="pin"
+    />
+    <Checkbox
+      v-model="isChecked"
+      class="to-do-item__checkbox"
+      @change="toggleChecked"
+    />
+    <div
+      class="to-do-item__text"
+      v-html="sanitizedHtml(text)"
+    />
     <DropdownMenu
       ref="dropdownMenu"
       class="to-do-item__dropdown"
@@ -13,7 +34,11 @@
       :items="dropdownMenuItems"
       @close="isDropdownMenuOpen = false"
     >
-      <Btn class="to-do-item__dropdown-btn" type="icon" @click="toggleDropdownMenu">
+      <Btn
+        class="to-do-item__dropdown-btn"
+        type="icon"
+        @click="toggleDropdownMenu"
+      >
         <Icon name="dots" />
       </Btn>
     </DropdownMenu>
@@ -28,10 +53,14 @@
 </template>
 
 <script setup lang="ts">
+import { Component, computed, h, ref, shallowRef, watchEffect } from 'vue'
 import { onClickOutside } from '@vueuse/core'
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
-import { Component, computed, h, ref, shallowRef, watchEffect } from 'vue'
+
+import { useToDo } from '@/composables/useToDo'
+import { t } from '@/i18n'
+
 import Btn from './Btn.vue'
 import ConfirmDialog from './ConfirmDialog.vue'
 import Dialog from './Dialog.vue'
@@ -39,8 +68,7 @@ import DropdownMenu from './DropdownMenu.vue'
 import EditToDoDialog from './EditToDoDialog.vue'
 import Checkbox from './form/Checkbox.vue'
 import Icon from './Icon.vue'
-import { useToDo } from '@/composables/useToDo'
-import { t } from '@/i18n'
+
 import type { DropdownMenuItem } from '@/types'
 
 const { id, checked, pinned } = defineProps<{
@@ -67,7 +95,7 @@ const sanitizedHtml = (text: string) => DOMPurify.sanitize(marked.parse(text) as
 
 watchEffect(() => (isChecked.value = checked))
 
-DOMPurify.addHook('afterSanitizeAttributes', node => {
+DOMPurify.addHook('afterSanitizeAttributes', (node) => {
   if ('target' in node) {
     node.setAttribute('target', '_blank')
   }
@@ -103,6 +131,7 @@ onClickOutside(dropdownMenu, () => (isDropdownMenuOpen.value = false))
 
 const toggleChecked = () => {
   const toDoItem = getToDoItem(id)
+
   if (!toDoItem) return
   toDoItem.checked = isChecked.value
   updateToDoItem(id, toDoItem)
@@ -110,6 +139,7 @@ const toggleChecked = () => {
 
 const togglePinned = () => {
   const toDoItem = getToDoItem(id)
+
   if (!toDoItem) return
   toDoItem.pinned = !toDoItem.pinned
   updateToDoItem(id, toDoItem)

@@ -1,7 +1,12 @@
 <template>
   <div class="tooltip">
     <slot />
-    <p v-if="text" class="tooltip__text">{{ text }}</p>
+    <p
+      v-if="text"
+      class="tooltip__text"
+    >
+      {{ text }}
+    </p>
   </div>
 </template>
 

@@ -1,6 +1,11 @@
 <template>
   <label class="checkbox">
-    <input v-model="model" class="checkbox__input visually-hidden" type="checkbox" v-bind="$attrs" />
+    <input
+      v-model="model"
+      class="checkbox__input visually-hidden"
+      type="checkbox"
+      v-bind="$attrs"
+    >
     <svg
       class="checkbox__svg"
       xmlns="http://www.w3.org/2000/svg"
@@ -13,7 +18,10 @@
         class="checkbox__path"
         d="M1,9 L1,3.5 C1,2 2,1 3.5,1 L14.5,1 C16,1 17,2 17,3.5 L17,14.5 C17,16 16,17 14.5,17 L3.5,17 C2,17 1,16 1,14.5 L1,9 Z"
       />
-      <polyline class="checkbox__polyline" points="1 9 7 14 15 4" />
+      <polyline
+        class="checkbox__polyline"
+        points="1 9 7 14 15 4"
+      />
     </svg>
   </label>
 </template>

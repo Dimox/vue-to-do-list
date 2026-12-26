@@ -1,4 +1,5 @@
 import { computed, watch } from 'vue'
+
 import faviconUrl from '../assets/img/favicon.png'
 import { useToDoStorage } from './useToDoStorage'
 
@@ -7,11 +8,13 @@ const counter = computed(() => storage.value.items.filter(item => !item.checked)
 
 export const useFavicon = () => {
   const canvas = document.createElement('canvas')
+
   canvas.height = 64
   canvas.width = 64
 
   const context = canvas.getContext('2d')
   const img = new Image()
+
   if (!context) return
 
   img.src = faviconUrl
@@ -38,6 +41,7 @@ export const useFavicon = () => {
     }
 
     const link = document.createElement('link')
+
     link.rel = 'icon'
     link.href = canvas.toDataURL()
     document.querySelector('head')?.appendChild(link)

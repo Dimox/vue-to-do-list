@@ -2,16 +2,31 @@
   <div class="app">
     <div class="app__container">
       <header class="app__header">
-        <h1 class="app__title">To-Do List</h1>
+        <h1 class="app__title">
+          To-Do List
+        </h1>
         <Tooltip :text="t('settings')">
-          <Btn class="app__settings" type="icon" @click="isSettingsOpen = true">
-            <Icon name="settings" width="28" height="28" />
+          <Btn
+            class="app__settings"
+            type="icon"
+            @click="isSettingsOpen = true"
+          >
+            <Icon
+              name="settings"
+              width="28"
+              height="28"
+            />
           </Btn>
         </Tooltip>
       </header>
       <main class="app__body">
         <Actions class="app__actions" />
-        <TransitionGroup ref="itemsEl" class="app__items" tag="ul" :name="isDragging ? '' : 'app__item'">
+        <TransitionGroup
+          ref="itemsEl"
+          class="app__items"
+          tag="ul"
+          :name="isDragging ? '' : 'app__item'"
+        >
           <ToDoItem
             v-for="item in toDoItems"
             :id="item.id"
@@ -25,15 +40,27 @@
         </TransitionGroup>
         <AddToDo class="app__add" />
       </main>
-      <Dialog :open="isSettingsOpen" :component="Settings" type="flyout" @close="isSettingsOpen = false" />
+      <Dialog
+        :open="isSettingsOpen"
+        :component="Settings"
+        type="flyout"
+        @close="isSettingsOpen = false"
+      />
     </div>
-    <Btn v-if="isFirstLaunch" class="app__test-data" @click="addTestData">{{ t('fillWithTestData') }}</Btn>
+    <Btn
+      v-if="isFirstLaunch"
+      class="app__test-data"
+      @click="addTestData"
+    >
+      {{ t('fillWithTestData') }}
+    </Btn>
   </div>
 </template>
 
 <script setup lang="ts">
+import { computed, nextTick, ref, watch } from 'vue'
 import { useSortable } from '@vueuse/integrations/useSortable'
-import { ref, nextTick, computed, watch } from 'vue'
+
 import Actions from './components/Actions.vue'
 import AddToDo from './components/AddToDo.vue'
 import Btn from './components/Btn.vue'
@@ -43,7 +70,7 @@ import Settings from './components/Settings.vue'
 import ToDoItem from './components/ToDoItem.vue'
 import Tooltip from './components/Tooltip.vue'
 import { useToDo } from './composables/useToDo'
-import { t, lang } from './i18n'
+import { lang, t } from './i18n'
 import { testData } from './i18n/messages'
 
 const { toDoItems, updateToDoItems, toDoOptions, updateToDoOptions } = useToDo()
@@ -61,18 +88,20 @@ const setCssVars = () => {
     '--app-width': appWidth.value,
     '--accent-color': accentColor.value,
   }
-  Object.entries(styles).forEach($ => {
+
+  Object.entries(styles).forEach(($) => {
     document.documentElement.style.setProperty($[0], $[1])
   })
 }
 
 const setColorScheme = () => {
-  const scheme =
-    colorScheme.value === 'auto'
+  const scheme
+    = colorScheme.value === 'auto'
       ? window.matchMedia('(prefers-color-scheme: light)').matches
         ? 'light'
         : 'dark'
       : colorScheme.value
+
   document.documentElement.setAttribute('class', scheme)
 }
 
@@ -92,9 +121,10 @@ useSortable(itemsEl, toDoItems, {
   draggable: '.to-do-item:not(.to-do-item--checked)',
   ghostClass: 'app__item--ghost',
   onStart: () => (isDragging.value = true),
-  onUpdate: async (e: { oldIndex: number; newIndex: number }) => {
+  onUpdate: async (e: { oldIndex: number, newIndex: number }) => {
     // https://github.com/vueuse/vueuse/issues/2924
     const item = toDoItems.value.splice(e.oldIndex, 1)[0]
+
     await nextTick(async () => {
       await Promise.all(toDoItems.value.splice(e.newIndex, 0, item))
       isDragging.value = false
@@ -110,9 +140,11 @@ const addTestData = () => {
     checked: false,
     pinned: false,
   }))
+
   updateToDoItems(items)
 
   const options = toDoOptions.value
+
   options.isFirstLaunch = false
   updateToDoOptions(options)
 }

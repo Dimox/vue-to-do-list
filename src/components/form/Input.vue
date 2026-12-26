@@ -1,6 +1,10 @@
 <template>
   <div class="input">
-    <label class="input__label" :class="{ 'visually-hidden': !hasLabel }" :for="id">{{ label }}</label>
+    <label
+      class="input__label"
+      :class="{ 'visually-hidden': !hasLabel }"
+      :for="id"
+    >{{ label }}</label>
     <input
       :id="id"
       v-model="model"
@@ -8,7 +12,7 @@
       class="input__field"
       :placeholder="placeholder"
       v-bind="{ ...$attrs, class: undefined }"
-    />
+    >
   </div>
 </template>
 
@@ -16,8 +20,8 @@
 import { computed, useId } from 'vue'
 
 const {
-  label: labelValue,
-  placeholder,
+  label: labelValue = '',
+  placeholder = '',
   type = 'text',
 } = defineProps<{
   label?: string
@@ -50,12 +54,12 @@ const label = computed(() => (labelValue ? labelValue : placeholder))
     font: inherit;
     color: inherit;
     resize: none;
+    scrollbar-color: var(--scrollbar-thumb-color) transparent;
     background: none;
     border: 0.0625rem solid var(--color-border-tertiary);
     border-radius: 0.375rem;
     transition: 0.25s;
     transition-property: border-color, box-shadow, border-radius, scrollbar-color;
-    scrollbar-color: var(--scrollbar-thumb-color) transparent;
 
     &::placeholder {
       color: var(--color-text-tertiary);
@@ -68,8 +72,8 @@ const label = computed(() => (labelValue ? labelValue : placeholder))
 
     &:focus {
       --scrollbar-thumb-color: var(--color-accent-500);
-      border-color: var(--color-accent-500);
       outline: none;
+      border-color: var(--color-accent-500);
       box-shadow: inset 0 0 0 0.0625rem var(--color-accent-500);
     }
   }

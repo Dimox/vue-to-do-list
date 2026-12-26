@@ -1,10 +1,26 @@
 <template>
-  <div v-if="toDoItems.length > 0" class="actions">
-    <Tooltip class="actions__toggle-all" :text="t('selectUnselectAll')">
-      <Checkbox v-model="isAllToDosChecked" @click.prevent="onClickToggleAll" />
+  <div
+    v-if="toDoItems.length > 0"
+    class="actions"
+  >
+    <Tooltip
+      class="actions__toggle-all"
+      :text="t('selectUnselectAll')"
+    >
+      <Checkbox
+        v-model="isAllToDosChecked"
+        @click.prevent="onClickToggleAll"
+      />
     </Tooltip>
-    <Tooltip v-if="hasChecked" :text="t('deleteCompleted')">
-      <Btn class="actions__delete-done" type="icon" @click="onClickDeleteDone">
+    <Tooltip
+      v-if="hasChecked"
+      :text="t('deleteCompleted')"
+    >
+      <Btn
+        class="actions__delete-done"
+        type="icon"
+        @click="onClickDeleteDone"
+      >
         <Icon name="delete-done" />
       </Btn>
     </Tooltip>
@@ -19,15 +35,17 @@
 </template>
 
 <script setup lang="ts">
-import { ref, shallowRef, Component, h, computed, watchEffect } from 'vue'
+import { Component, computed, h, ref, shallowRef, watchEffect } from 'vue'
+
+import { useToDo } from '@/composables/useToDo'
+import { t } from '@/i18n'
+
 import Btn from './Btn.vue'
 import ConfirmDialog from './ConfirmDialog.vue'
 import Dialog from './Dialog.vue'
 import Checkbox from './form/Checkbox.vue'
 import Icon from './Icon.vue'
 import Tooltip from './Tooltip.vue'
-import { useToDo } from '@/composables/useToDo'
-import { t } from '@/i18n'
 
 const { toDoItems, updateToDoItems } = useToDo()
 const hasChecked = computed(() => toDoItems.value.some(item => item.checked))
@@ -67,10 +85,12 @@ const onClickDeleteDone = () => {
 const toggleAllToDos = () => {
   isAllToDosChecked.value = !isAllToDosChecked.value
 
-  const items = toDoItems.value.map(item => {
+  const items = toDoItems.value.map((item) => {
     item.checked = isAllToDosChecked.value
+
     return item
   })
+
   updateToDoItems(items)
 }
 
@@ -79,6 +99,7 @@ const onConfirm = () => {
     toggleAllToDos()
   } else if (confirmType.value === 'delete') {
     const items = toDoItems.value.filter(item => !item.checked)
+
     updateToDoItems(items)
   }
   isDialogOpen.value = false

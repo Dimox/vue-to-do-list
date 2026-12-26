@@ -1,6 +1,10 @@
 <template>
   <div class="textarea">
-    <label class="textarea__label" :class="{ 'visually-hidden': !hasLabel }" :for="id">{{ label }}</label>
+    <label
+      class="textarea__label"
+      :class="{ 'visually-hidden': !hasLabel }"
+      :for="id"
+    >{{ label }}</label>
     <textarea
       :id="id"
       ref="textarea"
@@ -18,8 +22,8 @@
 import { computed, useId, useTemplateRef } from 'vue'
 
 const {
-  label: labelValue,
-  placeholder,
+  label: labelValue = '',
+  placeholder = '',
   rows = 1,
   autoHeight,
 } = defineProps<{
@@ -39,6 +43,7 @@ const onInput = () => {
   if (!textarea.value || !autoHeight) return
   const el = textarea.value
   const style = window.getComputedStyle(el)
+
   el.style.height = 'auto'
   el.style.height = String(el.scrollHeight + parseInt(style.borderTopWidth) + parseInt(style.borderBottomWidth)) + 'px'
 }
@@ -67,12 +72,12 @@ defineExpose({ resetHeight })
     font: inherit;
     color: inherit;
     resize: none;
+    scrollbar-color: var(--scrollbar-thumb-color) transparent;
     background: none;
     border: 0.0625rem solid var(--color-border-tertiary);
     border-radius: 0.375rem;
     transition: 0.25s;
     transition-property: border-color, box-shadow, border-radius, scrollbar-color;
-    scrollbar-color: var(--scrollbar-thumb-color) transparent;
 
     &::placeholder {
       color: var(--color-text-tertiary);
@@ -85,8 +90,8 @@ defineExpose({ resetHeight })
 
     &:focus {
       --scrollbar-thumb-color: var(--color-accent-500);
-      border-color: var(--color-accent-500);
       outline: none;
+      border-color: var(--color-accent-500);
       box-shadow: inset 0 0 0 0.0625rem var(--color-accent-500);
     }
   }

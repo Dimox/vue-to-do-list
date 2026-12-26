@@ -1,6 +1,9 @@
 <template>
   <Teleport to="body">
-    <Transition :name="type" @after-enter="onAfterEnter">
+    <Transition
+      :name="type"
+      @after-enter="onAfterEnter"
+    >
       <div
         v-if="open"
         ref="dialog"
@@ -22,11 +25,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, type Component } from 'vue'
+import { type Component, ref } from 'vue'
 
 defineEmits(['close', 'confirm'])
 
-const { type = 'modal' } = defineProps<{
+const { type = 'modal', component = null, data = {} } = defineProps<{
   open: boolean
   component?: Component
   data?: object
@@ -37,6 +40,7 @@ const dialog = ref<HTMLDivElement | null>(null)
 
 const onAfterEnter = () => {
   const textarea = document.querySelector('.edit-to-do-dialog .textarea__input')
+
   if (textarea) {
     ;(textarea as HTMLTextAreaElement).focus()
   } else {
@@ -52,8 +56,8 @@ const onAfterEnter = () => {
   inset: 0;
   z-index: 100;
   display: grid;
-  background: rgba(var(--color-gray-800-rgb), 0.3);
   outline: none;
+  background: rgba(var(--color-gray-800-rgb), 0.3);
 
   &__component {
     max-width: calc(100% - 2rem);

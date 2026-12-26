@@ -1,5 +1,9 @@
 <template>
-  <form class="add-to-do" @submit.prevent="addToDo" @keydown="onPressCtrlB">
+  <form
+    class="add-to-do"
+    @submit.prevent="addToDo"
+    @keydown="onPressCtrlB"
+  >
     <div class="add-to-do__wrapper">
       <Textarea
         ref="textarea"
@@ -15,14 +19,21 @@
         {{ t('lineBreak') }}
       </p>
     </div>
-    <Btn class="add-to-do__btn" submit>{{ t('add') }}</Btn>
+    <Btn
+      class="add-to-do__btn"
+      submit
+    >
+      {{ t('add') }}
+    </Btn>
   </form>
 </template>
 
 <script setup lang="ts">
 import { ref, useTemplateRef } from 'vue'
+
 import Btn from '@/components/Btn.vue'
 import Textarea from '@/components/form/Textarea.vue'
+
 import { useToDo } from '@/composables/useToDo'
 import { t } from '@/i18n'
 import { makeSelectedTextBold } from '@/utils'
@@ -43,6 +54,7 @@ const addToDo = () => {
   toDoText.value = ''
 
   const options = toDoOptions.value
+
   options.isFirstLaunch = false
   updateToDoOptions(options)
 

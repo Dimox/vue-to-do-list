@@ -1,10 +1,22 @@
 <template>
   <div class="color-scheme">
     <label class="color-scheme__auto">
-      <span v-for="scheme in colorSchemes" :key="scheme.value" class="color-scheme__type" :class="scheme.value">
-        <span v-if="scheme.value === 'light'" class="color-scheme__name">{{ t('auto') }}</span>
+      <span
+        v-for="scheme in colorSchemes"
+        :key="scheme.value"
+        class="color-scheme__type"
+        :class="scheme.value"
+      >
+        <span
+          v-if="scheme.value === 'light'"
+          class="color-scheme__name"
+        >{{ t('auto') }}</span>
         <span class="color-scheme__wrapper">
-          <span v-for="k in 10" :key="k" class="color-scheme__item" />
+          <span
+            v-for="k in 10"
+            :key="k"
+            class="color-scheme__item"
+          />
         </span>
       </span>
       <input
@@ -13,13 +25,22 @@
         name="color-scheme"
         :checked="currentScheme === 'auto'"
         @change="setColorScheme('auto')"
-      />
+      >
     </label>
 
-    <label v-for="scheme in colorSchemes" :key="scheme.value" class="color-scheme__type" :class="scheme.value">
+    <label
+      v-for="scheme in colorSchemes"
+      :key="scheme.value"
+      class="color-scheme__type"
+      :class="scheme.value"
+    >
       <span class="color-scheme__name">{{ t(scheme.value) }}</span>
       <span class="color-scheme__wrapper">
-        <span v-for="k in 10" :key="k" class="color-scheme__item" />
+        <span
+          v-for="k in 10"
+          :key="k"
+          class="color-scheme__item"
+        />
       </span>
       <input
         class="color-scheme__input"
@@ -27,13 +48,14 @@
         name="color-scheme"
         :checked="currentScheme === scheme.value"
         @change="setColorScheme(scheme.value)"
-      />
+      >
     </label>
   </div>
 </template>
 
 <script setup lang="ts">
 import { t } from '@/i18n'
+
 import type { ColorScheme } from '@/types'
 
 const currentScheme = defineModel<string>({ required: true })

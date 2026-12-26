@@ -1,17 +1,26 @@
 <template>
-  <div class="dropdown-menu" :class="{ 'dropdown-menu--open': open }">
+  <div
+    class="dropdown-menu"
+    :class="{ 'dropdown-menu--open': open }"
+  >
     <slot>
       <Btn>...</Btn>
     </slot>
     <ul class="dropdown-menu__items">
-      <template v-for="item in items" :key="item.label">
+      <template
+        v-for="item in items"
+        :key="item.label"
+      >
         <li
           v-if="!item.hidden"
           class="dropdown-menu__item"
           :class="{ 'dropdown-menu__item--delete': item.delete }"
           @click="onItemClick(item)"
         >
-          <Icon class="dropdown-menu__icon" :name="item.icon" />
+          <Icon
+            class="dropdown-menu__icon"
+            :name="item.icon"
+          />
           {{ item.label }}
         </li>
       </template>
@@ -22,6 +31,7 @@
 <script setup lang="ts">
 import Btn from './Btn.vue'
 import Icon from './Icon.vue'
+
 import type { DropdownMenuItem } from '@/types'
 
 const emit = defineEmits(['close'])

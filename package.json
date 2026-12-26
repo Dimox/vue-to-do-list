@@ -10,7 +10,8 @@
     "build": "vue-tsc && vite build",
     "preview": "vite preview",
     "generate-icon-types": "node ./scripts/generate-icon-types.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@vueuse/core": "^15.1.0",

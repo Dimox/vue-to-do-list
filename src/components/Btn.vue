@@ -1,5 +1,9 @@
 <template>
-  <button class="btn" :class="`btn--${type}`" :type="submit ? 'submit' : 'button'">
+  <button
+    class="btn"
+    :class="`btn--${type}`"
+    :type="submit ? 'submit' : 'button'"
+  >
     <slot />
   </button>
 </template>
@@ -10,7 +14,6 @@ import type { ButtonType } from '@/types'
 const { type = 'primary' } = defineProps<{
   type?: `${ButtonType}`
   submit?: boolean
-  icon?: string
 }>()
 </script>
 

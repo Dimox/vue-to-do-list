@@ -1,7 +1,10 @@
 import { computed } from 'vue'
-import { useToDoStorage } from './useToDoStorage'
-import type { ToDoItem, ToDoOptions } from '@/types'
+
 import { sortToDos } from '@/utils'
+
+import { useToDoStorage } from './useToDoStorage'
+
+import type { ToDoItem, ToDoOptions } from '@/types'
 
 export const useToDo = () => {
   const storage = useToDoStorage()
@@ -17,8 +20,9 @@ export const useToDo = () => {
   }
 
   const updateToDoItem = (id: string, toDoItem: ToDoItem) => {
-    storage.value.items = storage.value.items.map(item => {
+    storage.value.items = storage.value.items.map((item) => {
       if (item.id === id) item = toDoItem
+
       return item
     })
   }

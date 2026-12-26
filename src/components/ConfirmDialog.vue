@@ -1,8 +1,14 @@
 <template>
   <form class="confirm-dialog">
     <header class="confirm-dialog__header">
-      <h2 class="confirm-dialog__title">{{ title }}</h2>
-      <Btn class="confirm-dialog__close" type="icon" @click="$emit('close')">
+      <h2 class="confirm-dialog__title">
+        {{ title }}
+      </h2>
+      <Btn
+        class="confirm-dialog__close"
+        type="icon"
+        @click="$emit('close')"
+      >
         <Icon name="close" />
       </Btn>
     </header>
@@ -10,16 +16,27 @@
       <p>{{ message }}</p>
     </div>
     <footer class="confirm-dialog__footer">
-      <Btn type="secondary" @click="$emit('close')">{{ t('cancel') }}</Btn>
-      <Btn type="alert" @click="$emit('confirm')">{{ action }}</Btn>
+      <Btn
+        type="secondary"
+        @click="$emit('close')"
+      >
+        {{ t('cancel') }}
+      </Btn>
+      <Btn
+        type="alert"
+        @click="$emit('confirm')"
+      >
+        {{ action }}
+      </Btn>
     </footer>
   </form>
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n'
+
 import Btn from './Btn.vue'
 import Icon from './Icon.vue'
-import { t } from '@/i18n'
 
 defineEmits(['close', 'confirm'])
 

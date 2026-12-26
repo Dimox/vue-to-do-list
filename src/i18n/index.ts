@@ -1,10 +1,13 @@
+import { computed, watch } from 'vue'
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
-import { computed, watch } from 'vue'
-import { messages } from './messages'
+
 import { useToDoStorage } from '@/composables/useToDoStorage'
 
+import { messages } from './messages'
+
 const storage = useToDoStorage()
+
 export const lang = computed(() => storage.value.options.lang)
 export const t = (key: keyof typeof messages) => messages[key][lang.value]
 export const tHtml = (key: keyof typeof messages) =>

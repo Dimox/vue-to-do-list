@@ -17,7 +17,7 @@ fs.writeFileSync(
 export enum IconName {
   ${iconNames.map(name => `${kebabToPascalCase(name)} = "${name}"`).join(',\n  ')}
 }
-`
+`,
 )
 
 console.log(iconNames.length, 'icon types generated')

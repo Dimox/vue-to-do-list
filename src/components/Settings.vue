@@ -1,26 +1,43 @@
 <template>
   <section class="settings">
     <header class="settings__header">
-      <h2 class="settings__title">{{ t('settings') }}</h2>
-      <Btn class="settings__close" type="icon" @click="$emit('close')">
+      <h2 class="settings__title">
+        {{ t('settings') }}
+      </h2>
+      <Btn
+        class="settings__close"
+        type="icon"
+        @click="$emit('close')"
+      >
         <Icon name="close" />
       </Btn>
     </header>
     <ul class="settings__items">
       <li class="settings__item">
-        <p class="settings__caption">{{ t('interfaceLanguage') }}</p>
-        <p class="settings__description">{{ t('choosePreferredLanguage') }}</p>
+        <p class="settings__caption">
+          {{ t('interfaceLanguage') }}
+        </p>
+        <p class="settings__description">
+          {{ t('choosePreferredLanguage') }}
+        </p>
         <div class="settings__value settings__value--langs">
-          <label v-for="language in languages" :key="language.code" class="settings__lang">
+          <label
+            v-for="language in languages"
+            :key="language.code"
+            class="settings__lang"
+          >
             <input
               class="settings__lang-input visually-hidden"
               type="radio"
               name="lang"
               :checked="language.code == toDoOptions.lang"
               @change="setLanguage(language.code)"
-            />
+            >
             <span class="settings__lang-inner">
-              <svg width="24" height="24">
+              <svg
+                width="24"
+                height="24"
+              >
                 <use :xlink:href="`${langSprite}#${language.code}`" />
               </svg>
               {{ language.name }}
@@ -29,13 +46,24 @@
         </div>
       </li>
       <li class="settings__item settings__item--column">
-        <p class="settings__caption">{{ t('colorScheme') }}</p>
-        <p class="settings__description">{{ t('choosePreferredColorScheme') }}</p>
-        <ColorSchemeRadio v-model="toDoOptions.colorScheme" class="settings__color-scheme" />
+        <p class="settings__caption">
+          {{ t('colorScheme') }}
+        </p>
+        <p class="settings__description">
+          {{ t('choosePreferredColorScheme') }}
+        </p>
+        <ColorSchemeRadio
+          v-model="toDoOptions.colorScheme"
+          class="settings__color-scheme"
+        />
       </li>
       <li class="settings__item">
-        <p class="settings__caption">{{ t('applicationWidth') }}</p>
-        <p class="settings__description">{{ t('expandToFullWidth') }}</p>
+        <p class="settings__caption">
+          {{ t('applicationWidth') }}
+        </p>
+        <p class="settings__description">
+          {{ t('expandToFullWidth') }}
+        </p>
         <Input
           v-model="toDoOptions.appWidth"
           class="settings__value settings__value--width"
@@ -44,29 +72,46 @@
         />
       </li>
       <li class="settings__item">
-        <p class="settings__caption">{{ t('accentColor') }}</p>
-        <p class="settings__description">{{ t('choosePreferredColor') }}</p>
-        <input v-model="toDoOptions.accentColor" class="settings__value settings__value--color" type="color" />
+        <p class="settings__caption">
+          {{ t('accentColor') }}
+        </p>
+        <p class="settings__description">
+          {{ t('choosePreferredColor') }}
+        </p>
+        <input
+          v-model="toDoOptions.accentColor"
+          class="settings__value settings__value--color"
+          type="color"
+        >
       </li>
     </ul>
     <footer class="settings__footer">
-      <Btn class="settings__reset" type="secondary" @click="resetSettings">{{ t('restoreDefaults') }}</Btn>
+      <Btn
+        class="settings__reset"
+        type="secondary"
+        @click="resetSettings"
+      >
+        {{ t('restoreDefaults') }}
+      </Btn>
     </footer>
   </section>
 </template>
 
 <script setup lang="ts">
 import { watch } from 'vue'
+
+import { useToDo } from '@/composables/useToDo'
+import { defaultOptions } from '@/composables/useToDoStorage'
+import { t } from '@/i18n'
+import { debounce } from '@/utils'
+
 import Btn from './Btn.vue'
 import ColorSchemeRadio from './ColorSchemeRadio.vue'
 import Input from './form/Input.vue'
 import Icon from './Icon.vue'
+
 import langSprite from '@/assets/img/lang.svg?url'
-import { useToDo } from '@/composables/useToDo'
-import { defaultOptions } from '@/composables/useToDoStorage'
-import { t } from '@/i18n'
 import type { Language, LanguageCode } from '@/types'
-import { debounce } from '@/utils'
 
 defineEmits<{
   close: []
@@ -79,6 +124,7 @@ const updateAppWidth = () => {
   if (Number(toDoOptions.value.appWidth) >= APP_MIN_WIDTH) return
 
   const options = { ...toDoOptions.value, appWidth: defaultOptions.appWidth }
+
   updateToDoOptions(options)
 }
 

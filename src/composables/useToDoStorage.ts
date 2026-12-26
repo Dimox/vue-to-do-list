@@ -1,4 +1,5 @@
 import { useStorage } from '@vueuse/core'
+
 import type { ToDoList, ToDoOptions } from '@/types'
 
 export const defaultOptions: ToDoOptions = {
@@ -15,5 +16,6 @@ export const useToDoStorage = () => {
     items: [],
     options: defaultOptions,
   }
+
   return useStorage(key, defaultData)
 }

@@ -50,7 +50,7 @@ export default defineConfig(
             ['^node:'], // Node.js builtins prefixed with `node:`
             ['^vue$', '^@?\\w'], // Packages
             ['^(@/components)(/.*|$)'],
-            ['^(@/|../(.*))(api|composables|modules|stores|utils)(/.*|$)'],
+            ['^(@/|../(.*))(api|composables|i18n|modules|stores|utils)(/.*|$)'],
             ['^@/(types)(/.*|$)'],
             ['^\\.'], // Anything that starts with a dot
             ['^\\u0000'], // Side effect imports

@@ -140,7 +140,7 @@ export const messages = {
 export const testData = {
   en: [
     '🛒 **Buy groceries** - Milk, eggs, and bread',
-    "📞 *Call Mom* - Remind her about the doctor's appointment",
+    '📞 *Call Mom* - Remind her about the doctor\'s appointment',
     '📚 [Read the documentation](https://www.markdownguide.org/basic-syntax/) - Learn Markdown syntax',
     '🗓️ **Schedule a meeting** - Discuss Q1 goals with the team',
     '📖 Start a new book - ***"The Great Gatsby"*** by F. Scott Fitzgerald',
