@@ -1,6 +1,6 @@
-import { defineConfig } from 'eslint/config'
 import eslint from '@eslint/js'
-import eslintConfigPrettier from 'eslint-config-prettier'
+import stylistic from '@stylistic/eslint-plugin'
+import { defineConfig } from 'eslint/config'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import eslintPluginVue from 'eslint-plugin-vue'
 import globals from 'globals'
@@ -11,12 +11,13 @@ export default defineConfig(
   ...eslintPluginVue.configs['flat/recommended'],
   eslint.configs.recommended,
   tsEslint.configs.recommended,
-  eslintConfigPrettier,
+  stylistic.configs.recommended,
   {
     plugins: {
+      '@stylistic': stylistic,
       '@typescript-eslint': tsEslint.plugin,
       'simple-import-sort': simpleImportSort,
-      vue: eslintPluginVue,
+      'vue': eslintPluginVue,
     },
     languageOptions: {
       ecmaVersion: 'latest',
@@ -30,6 +31,15 @@ export default defineConfig(
       sourceType: 'module',
     },
     rules: {
+      '@stylistic/brace-style': ['error', '1tbs', { allowSingleLine: true }],
+      '@stylistic/padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
+        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        { blankLine: 'always', prev: '*', next: 'return' },
+        { blankLine: 'always', prev: ['case', 'default'], next: '*' },
+      ],
+      '@stylistic/switch-colon-spacing': ['error', { after: true, before: false }],
       '@typescript-eslint/no-unused-vars': 'warn',
       'vue/multi-word-component-names': 'off',
       'simple-import-sort/imports': [
