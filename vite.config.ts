@@ -27,4 +27,7 @@ export default defineConfig({
   build: {
     assetsInlineLimit: 0,
   },
+  server: {
+    port: 5014,
+  },
 })
