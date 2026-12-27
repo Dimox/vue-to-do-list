@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import { t } from '@/i18n'
+
+import type { ColorScheme } from '@/types'
+
+const currentScheme = defineModel<string>({ required: true })
+const colorSchemes: { value: ColorScheme }[] = [{ value: 'light' }, { value: 'dark' }]
+const setColorScheme = (scheme: ColorScheme) => (currentScheme.value = scheme)
+</script>
+
 <template>
   <div class="color-scheme">
     <label class="color-scheme__auto">
@@ -52,16 +62,6 @@
     </label>
   </div>
 </template>
-
-<script setup lang="ts">
-import { t } from '@/i18n'
-
-import type { ColorScheme } from '@/types'
-
-const currentScheme = defineModel<string>({ required: true })
-const colorSchemes: { value: ColorScheme }[] = [{ value: 'light' }, { value: 'dark' }]
-const setColorScheme = (scheme: ColorScheme) => (currentScheme.value = scheme)
-</script>
 
 <style lang="scss">
 .color-scheme {

@@ -1,12 +1,3 @@
-<template>
-  <svg
-    :width="width"
-    :height="height"
-  >
-    <use :xlink:href="iconUrl" />
-  </svg>
-</template>
-
 <script setup lang="ts">
 import { computed } from 'vue'
 
@@ -26,3 +17,12 @@ const {
 
 const iconUrl = computed(() => `${spriteUrl}#${name}`)
 </script>
+
+<template>
+  <svg
+    :width="width"
+    :height="height"
+  >
+    <use :xlink:href="iconUrl" />
+  </svg>
+</template>

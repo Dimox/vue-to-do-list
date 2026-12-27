@@ -1,59 +1,3 @@
-<template>
-  <li
-    class="to-do-item"
-    :class="{ 'to-do-item--checked': isChecked }"
-  >
-    <div
-      v-if="!isChecked && !isPinned"
-      class="to-do-item__handle"
-    >
-      <Icon
-        name="drag"
-        width="20"
-        height="20"
-      />
-    </div>
-    <Icon
-      v-if="isPinned && !isChecked"
-      class="to-do-item__pinned"
-      name="pin"
-    />
-    <Checkbox
-      v-model="isChecked"
-      class="to-do-item__checkbox"
-      @change="toggleChecked"
-    />
-    <!-- eslint-disable vue/no-v-html -- sanitizedHtml() sanitizes Markdown with DOMPurify -->
-    <div
-      class="to-do-item__text"
-      v-html="sanitizedHtml(text)"
-    />
-    <!-- eslint-enable vue/no-v-html -->
-    <DropdownMenu
-      ref="dropdownMenu"
-      class="to-do-item__dropdown"
-      :open="isDropdownMenuOpen"
-      :items="dropdownMenuItems"
-      @close="isDropdownMenuOpen = false"
-    >
-      <Btn
-        class="to-do-item__dropdown-btn"
-        type="icon"
-        @click="toggleDropdownMenu"
-      >
-        <Icon name="dots" />
-      </Btn>
-    </DropdownMenu>
-    <Dialog
-      :open="isDialogOpen"
-      :component="dialogComponent"
-      :data="dialogData"
-      @close="isDialogOpen = false"
-      @confirm="deleteToDo"
-    />
-  </li>
-</template>
-
 <script setup lang="ts">
 import { Component, computed, h, ref, shallowRef, watchEffect } from 'vue'
 import { onClickOutside } from '@vueuse/core'
@@ -170,6 +114,62 @@ const deleteToDo = () => {
   }, 200)
 }
 </script>
+
+<template>
+  <li
+    class="to-do-item"
+    :class="{ 'to-do-item--checked': isChecked }"
+  >
+    <div
+      v-if="!isChecked && !isPinned"
+      class="to-do-item__handle"
+    >
+      <Icon
+        name="drag"
+        width="20"
+        height="20"
+      />
+    </div>
+    <Icon
+      v-if="isPinned && !isChecked"
+      class="to-do-item__pinned"
+      name="pin"
+    />
+    <Checkbox
+      v-model="isChecked"
+      class="to-do-item__checkbox"
+      @change="toggleChecked"
+    />
+    <!-- eslint-disable vue/no-v-html -- sanitizedHtml() sanitizes Markdown with DOMPurify -->
+    <div
+      class="to-do-item__text"
+      v-html="sanitizedHtml(text)"
+    />
+    <!-- eslint-enable vue/no-v-html -->
+    <DropdownMenu
+      ref="dropdownMenu"
+      class="to-do-item__dropdown"
+      :open="isDropdownMenuOpen"
+      :items="dropdownMenuItems"
+      @close="isDropdownMenuOpen = false"
+    >
+      <Btn
+        class="to-do-item__dropdown-btn"
+        type="icon"
+        @click="toggleDropdownMenu"
+      >
+        <Icon name="dots" />
+      </Btn>
+    </DropdownMenu>
+    <Dialog
+      :open="isDialogOpen"
+      :component="dialogComponent"
+      :data="dialogData"
+      @close="isDialogOpen = false"
+      @confirm="deleteToDo"
+    />
+  </li>
+</template>
 
 <style lang="scss">
 .to-do-item {

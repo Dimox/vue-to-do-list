@@ -1,3 +1,28 @@
+<script setup lang="ts">
+import { type Component, ref } from 'vue'
+
+defineEmits(['close', 'confirm'])
+
+const { type = 'modal', component = null, data = {} } = defineProps<{
+  open: boolean
+  component?: Component
+  data?: object
+  type?: 'modal' | 'flyout'
+}>()
+
+const dialog = ref<HTMLDivElement | null>(null)
+
+const onAfterEnter = () => {
+  const textarea = document.querySelector('.edit-to-do-dialog .textarea__input')
+
+  if (textarea) {
+    ;(textarea as HTMLTextAreaElement).focus()
+  } else {
+    dialog.value?.focus()
+  }
+}
+</script>
+
 <template>
   <Teleport to="body">
     <Transition
@@ -23,31 +48,6 @@
     </Transition>
   </Teleport>
 </template>
-
-<script setup lang="ts">
-import { type Component, ref } from 'vue'
-
-defineEmits(['close', 'confirm'])
-
-const { type = 'modal', component = null, data = {} } = defineProps<{
-  open: boolean
-  component?: Component
-  data?: object
-  type?: 'modal' | 'flyout'
-}>()
-
-const dialog = ref<HTMLDivElement | null>(null)
-
-const onAfterEnter = () => {
-  const textarea = document.querySelector('.edit-to-do-dialog .textarea__input')
-
-  if (textarea) {
-    ;(textarea as HTMLTextAreaElement).focus()
-  } else {
-    dialog.value?.focus()
-  }
-}
-</script>
 
 <style lang="scss">
 .dialog {

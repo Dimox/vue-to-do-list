@@ -43,6 +43,7 @@ export default defineConfig(
       '@stylistic/switch-colon-spacing': ['error', { after: true, before: false }],
       '@typescript-eslint/no-unused-vars': 'warn',
       'vue/multi-word-component-names': 'off',
+      'vue/block-order': ['error', { order: ['script', 'template', 'style'] }],
       'simple-import-sort/imports': [
         'error',
         {

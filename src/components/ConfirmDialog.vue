@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { t } from '@/i18n'
+
+import Btn from './Btn.vue'
+import Icon from './Icon.vue'
+
+defineEmits(['close', 'confirm'])
+
+const { data } = defineProps<{
+  data: {
+    title: string
+    message: string
+    action: string
+  }
+}>()
+
+const { title, message, action } = data
+</script>
+
 <template>
   <form class="confirm-dialog">
     <header class="confirm-dialog__header">
@@ -31,25 +50,6 @@
     </footer>
   </form>
 </template>
-
-<script setup lang="ts">
-import { t } from '@/i18n'
-
-import Btn from './Btn.vue'
-import Icon from './Icon.vue'
-
-defineEmits(['close', 'confirm'])
-
-const { data } = defineProps<{
-  data: {
-    title: string
-    message: string
-    action: string
-  }
-}>()
-
-const { title, message, action } = data
-</script>
 
 <style lang="scss">
 .confirm-dialog {

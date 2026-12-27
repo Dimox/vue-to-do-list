@@ -1,39 +1,3 @@
-<template>
-  <div
-    v-if="toDoItems.length > 0"
-    class="actions"
-  >
-    <Tooltip
-      class="actions__toggle-all"
-      :text="t('selectUnselectAll')"
-    >
-      <Checkbox
-        v-model="isAllToDosChecked"
-        @click.prevent="onClickToggleAll"
-      />
-    </Tooltip>
-    <Tooltip
-      v-if="hasChecked"
-      :text="t('deleteCompleted')"
-    >
-      <Btn
-        class="actions__delete-done"
-        type="icon"
-        @click="onClickDeleteDone"
-      >
-        <Icon name="delete-done" />
-      </Btn>
-    </Tooltip>
-    <Dialog
-      :open="isDialogOpen"
-      :component="dialogComponent"
-      :data="dialogData"
-      @close="isDialogOpen = false"
-      @confirm="onConfirm"
-    />
-  </div>
-</template>
-
 <script setup lang="ts">
 import { Component, computed, h, ref, shallowRef, watchEffect } from 'vue'
 
@@ -109,6 +73,42 @@ watchEffect(() => {
   isAllToDosChecked.value = !hasUnchecked.value
 })
 </script>
+
+<template>
+  <div
+    v-if="toDoItems.length > 0"
+    class="actions"
+  >
+    <Tooltip
+      class="actions__toggle-all"
+      :text="t('selectUnselectAll')"
+    >
+      <Checkbox
+        v-model="isAllToDosChecked"
+        @click.prevent="onClickToggleAll"
+      />
+    </Tooltip>
+    <Tooltip
+      v-if="hasChecked"
+      :text="t('deleteCompleted')"
+    >
+      <Btn
+        class="actions__delete-done"
+        type="icon"
+        @click="onClickDeleteDone"
+      >
+        <Icon name="delete-done" />
+      </Btn>
+    </Tooltip>
+    <Dialog
+      :open="isDialogOpen"
+      :component="dialogComponent"
+      :data="dialogData"
+      @close="isDialogOpen = false"
+      @confirm="onConfirm"
+    />
+  </div>
+</template>
 
 <style lang="scss">
 .actions {

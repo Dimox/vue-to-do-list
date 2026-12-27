@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import type { ButtonType } from '@/types'
+
+const { type = 'primary' } = defineProps<{
+  type?: `${ButtonType}`
+  submit?: boolean
+}>()
+</script>
+
 <template>
   <button
     class="btn"
@@ -7,15 +16,6 @@
     <slot />
   </button>
 </template>
-
-<script setup lang="ts">
-import type { ButtonType } from '@/types'
-
-const { type = 'primary' } = defineProps<{
-  type?: `${ButtonType}`
-  submit?: boolean
-}>()
-</script>
 
 <style lang="scss">
 .btn {

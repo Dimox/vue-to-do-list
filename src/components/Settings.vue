@@ -1,3 +1,48 @@
+<script setup lang="ts">
+import { watch } from 'vue'
+
+import { useToDo } from '@/composables/useToDo'
+import { defaultOptions } from '@/composables/useToDoStorage'
+import { t } from '@/i18n'
+import { debounce } from '@/utils'
+
+import Btn from './Btn.vue'
+import ColorSchemeRadio from './ColorSchemeRadio.vue'
+import Input from './form/Input.vue'
+import Icon from './Icon.vue'
+
+import langSprite from '@/assets/img/lang.svg?url'
+import type { Language, LanguageCode } from '@/types'
+
+defineEmits<{
+  close: []
+}>()
+
+const APP_MIN_WIDTH = 460
+const { toDoOptions, updateToDoOptions } = useToDo()
+
+const updateAppWidth = () => {
+  if (Number(toDoOptions.value.appWidth) >= APP_MIN_WIDTH) return
+
+  const options = { ...toDoOptions.value, appWidth: defaultOptions.appWidth }
+
+  updateToDoOptions(options)
+}
+
+const languages: Language[] = [
+  { code: 'en', name: 'English' },
+  { code: 'ru', name: 'Русский' },
+]
+
+const setLanguage = (lang: LanguageCode) => (toDoOptions.value.lang = lang)
+
+const resetSettings = () => {
+  updateToDoOptions(structuredClone(defaultOptions))
+}
+
+watch(toDoOptions, debounce(updateAppWidth), { deep: true })
+</script>
+
 <template>
   <section class="settings">
     <header class="settings__header">
@@ -96,51 +141,6 @@
     </footer>
   </section>
 </template>
-
-<script setup lang="ts">
-import { watch } from 'vue'
-
-import { useToDo } from '@/composables/useToDo'
-import { defaultOptions } from '@/composables/useToDoStorage'
-import { t } from '@/i18n'
-import { debounce } from '@/utils'
-
-import Btn from './Btn.vue'
-import ColorSchemeRadio from './ColorSchemeRadio.vue'
-import Input from './form/Input.vue'
-import Icon from './Icon.vue'
-
-import langSprite from '@/assets/img/lang.svg?url'
-import type { Language, LanguageCode } from '@/types'
-
-defineEmits<{
-  close: []
-}>()
-
-const APP_MIN_WIDTH = 460
-const { toDoOptions, updateToDoOptions } = useToDo()
-
-const updateAppWidth = () => {
-  if (Number(toDoOptions.value.appWidth) >= APP_MIN_WIDTH) return
-
-  const options = { ...toDoOptions.value, appWidth: defaultOptions.appWidth }
-
-  updateToDoOptions(options)
-}
-
-const languages: Language[] = [
-  { code: 'en', name: 'English' },
-  { code: 'ru', name: 'Русский' },
-]
-
-const setLanguage = (lang: LanguageCode) => (toDoOptions.value.lang = lang)
-
-const resetSettings = () => {
-  updateToDoOptions(structuredClone(defaultOptions))
-}
-
-watch(toDoOptions, debounce(updateAppWidth), { deep: true })
-</script>
 
 <style lang="scss">
 .settings {

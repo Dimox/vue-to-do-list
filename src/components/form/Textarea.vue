@@ -1,23 +1,3 @@
-<template>
-  <div class="textarea">
-    <label
-      class="textarea__label"
-      :class="{ 'visually-hidden': !hasLabel }"
-      :for="id"
-    >{{ label }}</label>
-    <textarea
-      :id="id"
-      ref="textarea"
-      v-model="model"
-      class="textarea__input"
-      :rows="rows"
-      :placeholder="placeholder"
-      v-bind="{ ...$attrs, class: undefined }"
-      @input="onInput"
-    />
-  </div>
-</template>
-
 <script setup lang="ts">
 import { computed, useId, useTemplateRef } from 'vue'
 
@@ -52,6 +32,26 @@ const resetHeight = () => textarea.value && (textarea.value.style.height = '')
 
 defineExpose({ resetHeight })
 </script>
+
+<template>
+  <div class="textarea">
+    <label
+      class="textarea__label"
+      :class="{ 'visually-hidden': !hasLabel }"
+      :for="id"
+    >{{ label }}</label>
+    <textarea
+      :id="id"
+      ref="textarea"
+      v-model="model"
+      class="textarea__input"
+      :rows="rows"
+      :placeholder="placeholder"
+      v-bind="{ ...$attrs, class: undefined }"
+      @input="onInput"
+    />
+  </div>
+</template>
 
 <style lang="scss">
 .textarea {

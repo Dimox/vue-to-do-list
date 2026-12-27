@@ -1,43 +1,3 @@
-<template>
-  <form
-    class="edit-to-do-dialog"
-    @keydown="handleKeydown"
-  >
-    <header class="edit-to-do-dialog__header">
-      <h2 class="edit-to-do-dialog__title">
-        {{ t('editTask') }}
-      </h2>
-      <Btn
-        class="edit-to-do-dialog__close"
-        type="icon"
-        @click="$emit('close')"
-      >
-        <Icon name="close" />
-      </Btn>
-    </header>
-    <div class="edit-to-do-dialog__body">
-      <Textarea
-        v-model="text"
-        rows="1"
-      />
-    </div>
-    <footer class="edit-to-do-dialog__footer">
-      <Btn
-        class="edit-to-do-dialog__save"
-        @click="saveToDo"
-      >
-        {{ t('save') }}
-      </Btn>
-      <!-- eslint-disable vue/no-v-html -- tHtml() sanitizes Markdown with DOMPurify -->
-      <p
-        class="edit-to-do-dialog__hint"
-        v-html="tHtml('pressCtrlEnterToSave')"
-      />
-      <!-- eslint-enable vue/no-v-html -->
-    </footer>
-  </form>
-</template>
-
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 
@@ -80,6 +40,46 @@ const handleKeydown = async (event: KeyboardEvent) => {
   }
 }
 </script>
+
+<template>
+  <form
+    class="edit-to-do-dialog"
+    @keydown="handleKeydown"
+  >
+    <header class="edit-to-do-dialog__header">
+      <h2 class="edit-to-do-dialog__title">
+        {{ t('editTask') }}
+      </h2>
+      <Btn
+        class="edit-to-do-dialog__close"
+        type="icon"
+        @click="$emit('close')"
+      >
+        <Icon name="close" />
+      </Btn>
+    </header>
+    <div class="edit-to-do-dialog__body">
+      <Textarea
+        v-model="text"
+        rows="1"
+      />
+    </div>
+    <footer class="edit-to-do-dialog__footer">
+      <Btn
+        class="edit-to-do-dialog__save"
+        @click="saveToDo"
+      >
+        {{ t('save') }}
+      </Btn>
+      <!-- eslint-disable vue/no-v-html -- tHtml() sanitizes Markdown with DOMPurify -->
+      <p
+        class="edit-to-do-dialog__hint"
+        v-html="tHtml('pressCtrlEnterToSave')"
+      />
+      <!-- eslint-enable vue/no-v-html -->
+    </footer>
+  </form>
+</template>
 
 <style lang="scss">
 .edit-to-do-dialog {

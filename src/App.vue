@@ -1,62 +1,3 @@
-<template>
-  <div class="app">
-    <div class="app__container">
-      <header class="app__header">
-        <h1 class="app__title">
-          To-Do List
-        </h1>
-        <Tooltip :text="t('settings')">
-          <Btn
-            class="app__settings"
-            type="icon"
-            @click="isSettingsOpen = true"
-          >
-            <Icon
-              name="settings"
-              width="28"
-              height="28"
-            />
-          </Btn>
-        </Tooltip>
-      </header>
-      <main class="app__body">
-        <Actions class="app__actions" />
-        <TransitionGroup
-          ref="itemsEl"
-          class="app__items"
-          tag="ul"
-          :name="isDragging ? '' : 'app__item'"
-        >
-          <ToDoItem
-            v-for="item in toDoItems"
-            :id="item.id"
-            :key="item.id"
-            class="app__item"
-            :created-at="new Date(item.createdAt)"
-            :text="item.text"
-            :checked="item.checked"
-            :pinned="item.pinned"
-          />
-        </TransitionGroup>
-        <AddToDo class="app__add" />
-      </main>
-      <Dialog
-        :open="isSettingsOpen"
-        :component="Settings"
-        type="flyout"
-        @close="isSettingsOpen = false"
-      />
-    </div>
-    <Btn
-      v-if="isFirstLaunch"
-      class="app__test-data"
-      @click="addTestData"
-    >
-      {{ t('fillWithTestData') }}
-    </Btn>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
@@ -146,6 +87,65 @@ const addTestData = () => {
   updateToDoOptions(options)
 }
 </script>
+
+<template>
+  <div class="app">
+    <div class="app__container">
+      <header class="app__header">
+        <h1 class="app__title">
+          To-Do List
+        </h1>
+        <Tooltip :text="t('settings')">
+          <Btn
+            class="app__settings"
+            type="icon"
+            @click="isSettingsOpen = true"
+          >
+            <Icon
+              name="settings"
+              width="28"
+              height="28"
+            />
+          </Btn>
+        </Tooltip>
+      </header>
+      <main class="app__body">
+        <Actions class="app__actions" />
+        <TransitionGroup
+          ref="itemsEl"
+          class="app__items"
+          tag="ul"
+          :name="isDragging ? '' : 'app__item'"
+        >
+          <ToDoItem
+            v-for="item in toDoItems"
+            :id="item.id"
+            :key="item.id"
+            class="app__item"
+            :created-at="new Date(item.createdAt)"
+            :text="item.text"
+            :checked="item.checked"
+            :pinned="item.pinned"
+          />
+        </TransitionGroup>
+        <AddToDo class="app__add" />
+      </main>
+      <Dialog
+        :open="isSettingsOpen"
+        :component="Settings"
+        type="flyout"
+        @close="isSettingsOpen = false"
+      />
+    </div>
+    <Btn
+      v-if="isFirstLaunch"
+      class="app__test-data"
+      @click="addTestData"
+    >
+      {{ t('fillWithTestData') }}
+    </Btn>
+  </div>
+</template>
 
 <style lang="scss">
 .app {

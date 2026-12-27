@@ -1,33 +1,3 @@
-<template>
-  <form
-    class="add-to-do"
-    @submit.prevent="addToDo"
-    @keydown="onPressCtrlB"
-  >
-    <div class="add-to-do__wrapper">
-      <Textarea
-        ref="textarea"
-        v-model="toDoText"
-        class="add-to-do__textarea"
-        :placeholder="t('typeNewTask')"
-        auto-height
-        @keydown.enter.exact.prevent
-        @keyup.enter.exact="addToDo"
-      />
-      <p class="add-to-do__hint">
-        <kbd>Enter</kbd> - {{ t('addTask') }}, <kbd>Shift</kbd> + <kbd>Enter</kbd> -
-        {{ t('lineBreak') }}
-      </p>
-    </div>
-    <Btn
-      class="add-to-do__btn"
-      submit
-    >
-      {{ t('add') }}
-    </Btn>
-  </form>
-</template>
-
 <script setup lang="ts">
 import { ref, useTemplateRef } from 'vue'
 
@@ -70,6 +40,36 @@ const onPressCtrlB = (event: KeyboardEvent) => {
   }
 }
 </script>
+
+<template>
+  <form
+    class="add-to-do"
+    @submit.prevent="addToDo"
+    @keydown="onPressCtrlB"
+  >
+    <div class="add-to-do__wrapper">
+      <Textarea
+        ref="textarea"
+        v-model="toDoText"
+        class="add-to-do__textarea"
+        :placeholder="t('typeNewTask')"
+        auto-height
+        @keydown.enter.exact.prevent
+        @keyup.enter.exact="addToDo"
+      />
+      <p class="add-to-do__hint">
+        <kbd>Enter</kbd> - {{ t('addTask') }}, <kbd>Shift</kbd> + <kbd>Enter</kbd> -
+        {{ t('lineBreak') }}
+      </p>
+    </div>
+    <Btn
+      class="add-to-do__btn"
+      submit
+    >
+      {{ t('add') }}
+    </Btn>
+  </form>
+</template>
 
 <style lang="scss">
 .add-to-do {

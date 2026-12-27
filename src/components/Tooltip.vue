@@ -1,3 +1,9 @@
+<script setup lang="ts">
+defineProps<{
+  text?: string
+}>()
+</script>
+
 <template>
   <div class="tooltip">
     <slot />
@@ -9,12 +15,6 @@
     </p>
   </div>
 </template>
-
-<script setup lang="ts">
-defineProps<{
-  text?: string
-}>()
-</script>
 
 <style lang="scss">
 .tooltip {

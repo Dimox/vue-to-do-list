@@ -1,21 +1,3 @@
-<template>
-  <div class="input">
-    <label
-      class="input__label"
-      :class="{ 'visually-hidden': !hasLabel }"
-      :for="id"
-    >{{ label }}</label>
-    <input
-      :id="id"
-      v-model="model"
-      :type="type"
-      class="input__field"
-      :placeholder="placeholder"
-      v-bind="{ ...$attrs, class: undefined }"
-    >
-  </div>
-</template>
-
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 
@@ -34,6 +16,24 @@ const id = useId()
 const hasLabel = computed(() => !!labelValue)
 const label = computed(() => (labelValue ? labelValue : placeholder))
 </script>
+
+<template>
+  <div class="input">
+    <label
+      class="input__label"
+      :class="{ 'visually-hidden': !hasLabel }"
+      :for="id"
+    >{{ label }}</label>
+    <input
+      :id="id"
+      v-model="model"
+      :type="type"
+      class="input__field"
+      :placeholder="placeholder"
+      v-bind="{ ...$attrs, class: undefined }"
+    >
+  </div>
+</template>
 
 <style lang="scss">
 .input {

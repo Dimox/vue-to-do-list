@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const model = defineModel<boolean>()
+</script>
+
 <template>
   <label class="checkbox">
     <input
@@ -25,10 +29,6 @@
     </svg>
   </label>
 </template>
-
-<script setup lang="ts">
-const model = defineModel<boolean>()
-</script>
 
 <style lang="scss">
 .checkbox {

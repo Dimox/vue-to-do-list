@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import Btn from './Btn.vue'
+import Icon from './Icon.vue'
+
+import type { DropdownMenuItem } from '@/types'
+
+const emit = defineEmits(['close'])
+
+defineProps<{
+  open: boolean
+  items: DropdownMenuItem[]
+}>()
+
+const onItemClick = (item: DropdownMenuItem) => {
+  item.handler()
+  emit('close')
+}
+</script>
+
 <template>
   <div
     class="dropdown-menu"
@@ -27,25 +46,6 @@
     </ul>
   </div>
 </template>
-
-<script setup lang="ts">
-import Btn from './Btn.vue'
-import Icon from './Icon.vue'
-
-import type { DropdownMenuItem } from '@/types'
-
-const emit = defineEmits(['close'])
-
-defineProps<{
-  open: boolean
-  items: DropdownMenuItem[]
-}>()
-
-const onItemClick = (item: DropdownMenuItem) => {
-  item.handler()
-  emit('close')
-}
-</script>
 
 <style lang="scss">
 .dropdown-menu {
