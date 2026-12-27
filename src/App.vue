@@ -89,7 +89,7 @@ const setCssVars = () => {
     '--accent-color': accentColor.value,
   }
 
-  Object.entries(styles).forEach(($) => {
+  Object.entries(styles).forEach($ => {
     document.documentElement.style.setProperty($[0], $[1])
   })
 }
@@ -120,7 +120,7 @@ useSortable(itemsEl, toDoItems, {
   handle: '.to-do-item__handle',
   draggable: '.to-do-item:not(.to-do-item--checked)',
   ghostClass: 'app__item--ghost',
-  onUpdate: async (event) => {
+  onUpdate: async event => {
     moveArrayElement(
       toDoItems.value,
       event.oldIndex as number,

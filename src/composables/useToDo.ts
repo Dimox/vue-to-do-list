@@ -20,7 +20,7 @@ export const useToDo = () => {
   }
 
   const updateToDoItem = (id: string, toDoItem: ToDoItem) => {
-    storage.value.items = storage.value.items.map((item) => {
+    storage.value.items = storage.value.items.map(item => {
       if (item.id === id) item = toDoItem
 
       return item

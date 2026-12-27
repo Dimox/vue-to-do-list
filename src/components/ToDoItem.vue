@@ -23,10 +23,12 @@
       class="to-do-item__checkbox"
       @change="toggleChecked"
     />
+    <!-- eslint-disable vue/no-v-html -- sanitizedHtml() sanitizes Markdown with DOMPurify -->
     <div
       class="to-do-item__text"
       v-html="sanitizedHtml(text)"
     />
+    <!-- eslint-enable vue/no-v-html -->
     <DropdownMenu
       ref="dropdownMenu"
       class="to-do-item__dropdown"
@@ -95,7 +97,7 @@ const sanitizedHtml = (text: string) => DOMPurify.sanitize(marked.parse(text) as
 
 watchEffect(() => (isChecked.value = checked))
 
-DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+DOMPurify.addHook('afterSanitizeAttributes', node => {
   if ('target' in node) {
     node.setAttribute('target', '_blank')
   }
@@ -221,9 +223,9 @@ const deleteToDo = () => {
       color: var(--color-text-quinary);
       text-decoration: underline;
       text-decoration-thickness: 0.0625rem;
+      text-decoration-skip-ink: none;
       text-underline-offset: -0.3125rem;
       transition: color 0.25s;
-      text-decoration-skip-ink: none;
 
       a {
         color: var(--color-accent-300);

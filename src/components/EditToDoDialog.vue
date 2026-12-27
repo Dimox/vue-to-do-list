@@ -28,10 +28,12 @@
       >
         {{ t('save') }}
       </Btn>
+      <!-- eslint-disable vue/no-v-html -- tHtml() sanitizes Markdown with DOMPurify -->
       <p
         class="edit-to-do-dialog__hint"
         v-html="tHtml('pressCtrlEnterToSave')"
       />
+      <!-- eslint-enable vue/no-v-html -->
     </footer>
   </form>
 </template>

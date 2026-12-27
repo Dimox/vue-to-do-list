@@ -85,7 +85,7 @@ const onClickDeleteDone = () => {
 const toggleAllToDos = () => {
   isAllToDosChecked.value = !isAllToDosChecked.value
 
-  const items = toDoItems.value.map((item) => {
+  const items = toDoItems.value.map(item => {
     item.checked = isAllToDosChecked.value
 
     return item

@@ -56,7 +56,7 @@ export default {
       // https://regex101.com/r/oVy9R4/1
       '^[a-z]([-]?[a-z0-9]+)*(__[a-z0-9]([-]?[a-z0-9]+)*)?(--[a-z0-9]([-]?[a-z0-9]+)*)?$',
       {
-        message: (name) => {
+        message: name => {
           return `Expected class selector "${name}" to match BEM CSS pattern.`
         },
         resolveNestedSelectors: true,
