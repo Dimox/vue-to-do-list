@@ -20,13 +20,17 @@ export const makeSelectedTextBold = (text: string) => {
   return text.replace(selectedText, `**${selectedText}**`)
 }
 
-export const debounce = <T extends (...args: unknown[]) => unknown>(func: T, timeout = 700) => {
-  let timer: NodeJS.Timeout
+export const debounce = <T extends unknown[], U>(
+  callback: (...args: T) => PromiseLike<U> | U,
+  milliseconds: number = 700,
+) => {
+  let timer: ReturnType<typeof setTimeout> | undefined
 
-  return (...args: Parameters<T>) => {
-    clearTimeout(timer)
-    timer = setTimeout(() => {
-      func.apply(this, args)
-    }, timeout)
+  return (...args: T): Promise<U> => {
+    if (timer) clearTimeout(timer)
+
+    return new Promise(resolve => {
+      timer = setTimeout(() => resolve(callback(...args)), milliseconds)
+    })
   }
 }
