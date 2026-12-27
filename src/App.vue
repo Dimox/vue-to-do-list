@@ -58,8 +58,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
-import { useSortable } from '@vueuse/integrations/useSortable'
+import { computed, ref, useTemplateRef, watch } from 'vue'
+import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
 
 import Actions from './components/Actions.vue'
 import AddToDo from './components/AddToDo.vue'
@@ -74,7 +74,7 @@ import { lang, t } from './i18n'
 import { testData } from './i18n/messages'
 
 const { toDoItems, updateToDoItems, toDoOptions, updateToDoOptions } = useToDo()
-const itemsEl = ref()
+const itemsEl = useTemplateRef('itemsEl')
 const isDragging = ref(false)
 const isSettingsOpen = ref(false)
 
@@ -120,15 +120,12 @@ useSortable(itemsEl, toDoItems, {
   handle: '.to-do-item__handle',
   draggable: '.to-do-item:not(.to-do-item--checked)',
   ghostClass: 'app__item--ghost',
-  onStart: () => (isDragging.value = true),
-  onUpdate: async (e: { oldIndex: number, newIndex: number }) => {
-    // https://github.com/vueuse/vueuse/issues/2924
-    const item = toDoItems.value.splice(e.oldIndex, 1)[0]
-
-    await nextTick(async () => {
-      await Promise.all(toDoItems.value.splice(e.newIndex, 0, item))
-      isDragging.value = false
-    })
+  onUpdate: async (event) => {
+    moveArrayElement(
+      toDoItems.value,
+      event.oldIndex as number,
+      event.newIndex as number,
+    )
   },
 })
 
@@ -184,8 +181,8 @@ const addTestData = () => {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1rem;
     padding: 1rem 2rem 0;
+    margin-bottom: 1rem;
   }
 
   &__title {
@@ -235,8 +232,8 @@ const addTestData = () => {
   }
 
   &__items {
-    margin: 0 0 -1rem -2rem;
     padding: 1rem 2rem 0;
+    margin: 0 0 -1rem -2rem;
 
     &:has(.sortable-chosen) {
       .dropdown-menu {
