@@ -31,6 +31,7 @@ export default defineConfig(
       sourceType: 'module',
     },
     rules: {
+      '@stylistic/arrow-parens': ['error', 'as-needed'],
       '@stylistic/brace-style': ['error', '1tbs', { allowSingleLine: true }],
       '@stylistic/padding-line-between-statements': [
         'error',
